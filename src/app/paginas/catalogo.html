@@ -1,0 +1,37 @@
+<h2>Catálogo</h2>
+
+<section *ngIf="!cargando; else cargandoTpl">
+  <div class="grid">
+    <article class="card" *ngFor="let p of productos; trackBy: trackById">
+      <div class="thumb">
+        <img [src]="p.imagen" alt="{{ p.nombre }}" (error)="onImgError($event)" loading="lazy" decoding="async" />
+      </div>
+
+      <div class="body">
+        <h3>{{ p.nombre }}</h3>
+        <p class="sku">SKU: {{ p.sku }}</p>
+        <p class="desc">{{ p.descripcion }}</p>
+        <p class="precio">S/ {{ p.precio | number:'1.2-2' }}</p>
+
+        <div class="acciones">
+          <ng-container *ngIf="cantidad(p.id) > 0; else btnAdd">
+            <div class="stepper">
+              <button (click)="dec(p.id)" aria-label="Disminuir">−</button>
+              <span>{{ cantidad(p.id) | number:'2.0-0' }}</span>
+              <button (click)="inc(p.id)" aria-label="Aumentar">+</button>
+            </div>
+            <a routerLink="/carrito" class="link-carrito">Ir al carrito</a>
+          </ng-container>
+
+          <ng-template #btnAdd>
+            <button class="add" (click)="agregar(p)">Añadir al carrito</button>
+          </ng-template>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<ng-template #cargandoTpl>
+  <p>Cargando...</p>
+</ng-template>

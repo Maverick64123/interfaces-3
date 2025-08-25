@@ -1,0 +1,102 @@
+<h2>Carrito</h2>
+
+<!-- Lista de ítems -->
+<div *ngIf="items$ | async as items; else vacioTpl" class="carrito-grid">
+  <div class="lista">
+    <article class="item" *ngFor="let it of items">
+      <div class="thumb">
+        <img [src]="it.producto.imagen || '/assets/placeholder.jpg'" alt="{{ it.producto.nombre }}" />
+      </div>
+
+      <div class="info">
+        <h3>{{ it.producto.nombre }}</h3>
+        <p class="sku">SKU: {{ it.producto.sku }}</p>
+        <p class="precio">S/ {{ it.producto.precio | number:'1.2-2' }}</p>
+
+        <div class="acciones">
+          <label>
+            Cantidad:
+            <input
+              type="number"
+              min="1"
+              max="99"
+              [ngModel]="it.cantidad"
+              (ngModelChange)="cambiarCantidad(it.producto.id, $event)"
+            />
+          </label>
+
+          <button class="btn danger" (click)="quitar(it.producto.id)" aria-label="Quitar">Quitar</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Resumen -->
+  <aside class="resumen">
+    <h4>Resumen</h4>
+    <p>Artículos: <strong>{{ items.length }}</strong></p>
+    <p>Total: <strong>S/ {{ (total$ | async) | number:'1.2-2' }}</strong></p>
+
+    <div class="acciones">
+      <button class="btn ghost" (click)="vaciar()" [disabled]="!items.length">Vaciar</button>
+      <button class="btn primary" (click)="irAPago()" [disabled]="!items.length">Ir a pago</button>
+      <a routerLink="/" class="btn link">Seguir comprando</a>
+    </div>
+  </aside>
+</div>
+
+<ng-template #vacioTpl>
+  <p>Tu carrito está vacío.</p>
+  <a routerLink="/" class="btn link">Volver al catálogo</a>
+</ng-template>
+
+<!-- ========== MODAL CHECKOUT ========== -->
+<div class="overlay" [class.open]="mostrarCheckout" (click)="cerrarCheckout()"></div>
+
+<div class="modal" [class.open]="mostrarCheckout" (click)="$event.stopPropagation()">
+  <div class="modal-header">
+    <h3>Checkout</h3>
+    <button class="close" (click)="cerrarCheckout()" aria-label="Cerrar">×</button>
+  </div>
+
+  <form #frm="ngForm" (ngSubmit)="finalizarCompra(frm)" class="form">
+    <label>
+      Nombre completo
+      <input
+        name="nombre"
+        [(ngModel)]="checkout.nombre"
+        required
+        minlength="3"
+        placeholder="Juan Pérez"
+      />
+    </label>
+
+    <label>
+      Número de tarjeta (simulado)
+      <input
+        name="tarjeta"
+        [(ngModel)]="checkout.tarjeta"
+        required
+        minlength="12"
+        maxlength="19"
+        placeholder="4111 1111 1111 1111"
+      />
+    </label>
+
+    <label>
+      Dirección
+      <input
+        name="direccion"
+        [(ngModel)]="checkout.direccion"
+        required
+        minlength="5"
+        placeholder="Av. Siempre Viva 123"
+      />
+    </label>
+
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" (click)="cerrarCheckout()">Cancelar</button>
+      <button type="submit" class="btn primary" [disabled]="frm.invalid">Pagar</button>
+    </div>
+  </form>
+</div>

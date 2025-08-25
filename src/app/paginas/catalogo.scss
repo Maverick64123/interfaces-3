@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body { padding: 12px; }
+.sku { color: #6b7280; font-size: 12px; margin: 4px 0; }
+.desc { color: #4b5563; font-size: 13px; min-height: 34px; }
+.precio { font-weight: 700; margin: 8px 0; }
+
+.acciones { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.add { padding: 8px 12px; border-radius: 8px; border: 1px solid #111; background: #111; color: #fff; }
+.stepper { display: inline-flex; align-items: center; gap: 8px; }
+.stepper button { width: 32px; height: 32px; border: 1px solid #111; background: #fff; border-radius: 8px; }
+.link-carrito { text-decoration: none; font-size: 13px; color: #111; }
